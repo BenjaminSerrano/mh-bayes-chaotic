@@ -1,0 +1,28 @@
+Friedman Test Results
+==================================================
+Number of treatments (k): 12
+Number of observations (n): 30
+Friedman chi-square: 181.0229
+p-value: 6.30e-33
+Significant (alpha=0.05): YES
+
+Average Rankings (lower = better):
+----------------------------------------
+  GA_Mod         : 3.07
+  GA_Orig        : 3.53
+  EOA_Mod        : 4.33
+  BWO_Mod        : 4.60
+  BWO_Orig       : 5.13
+  MRFO_Mod       : 5.83
+  MRFO_Orig      : 6.03
+  EOA_Orig       : 7.00
+  PSO_Mod        : 8.13
+  PSO_Orig       : 8.47
+  SMA_Mod        : 10.27
+  SMA_Orig       : 11.60
+
+Nemenyi Critical Difference
+----------------------------------------
+  q_alpha (k=12, alpha=0.05): 3.268
+  CD = 3.042
+  Groups not significantly different if |rank_i - rank_j| < 3.042

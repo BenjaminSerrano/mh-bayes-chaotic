@@ -1,0 +1,488 @@
+%% Applied Soft Computing - Paper Template
+%% Using elsarticle.cls (Elsevier standard)
+%% Numerical citation style
+
+\documentclass[3p,times,number]{elsarticle}
+
+%% Packages
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{lineno}
+\usepackage{subcaption}
+
+%% Line numbers for review
+\linenumbers
+
+%% Bibliography style
+\biboptions{sort&compress,numbers}
+
+\journal{Applied Soft Computing}
+
+\begin{document}
+
+\begin{frontmatter}
+
+%% Title
+\title{Bayesian Adaptive Diversity Control in Bio-Inspired Metaheuristics: A Comprehensive Framework using Chaotic Maps}
+
+%% Authors
+\author[uv]{Benjam\'in Serrano-Barba\corref{cor1}}
+\ead{benjamin.serrano@uv.cl}
+
+% TODO: Add co-authors
+% \author[uv]{Second Author}
+
+\cortext[cor1]{Corresponding author}
+
+\address[uv]{School of Computer Engineering, Universidad de Valpara\'iso, Valpara\'iso, Chile}
+
+%% Abstract
+\begin{abstract}
+% TODO: Write abstract (max 200-250 words)
+% Structure: Context - Problem - Approach - Results - Conclusion
+Bio-inspired metaheuristic algorithms often struggle with maintaining an adequate balance between exploration and exploitation throughout the optimization process. This paper presents a comprehensive Bayesian adaptive framework that dynamically controls population diversity using chaotic maps and selective activation mechanisms. The proposed framework is algorithm-agnostic and operates without modifying the base operators of the underlying metaheuristic. We integrate a Bayesian probability mechanism that monitors diversity metrics in real-time and triggers chaotic perturbations only when diversity falls below adaptive thresholds. The framework is systematically evaluated across six bio-inspired algorithms spanning different paradigms and eras: Particle Swarm Optimization (PSO, 1995), Genetic Algorithm (GA, 1975), Black Widow Optimization (BWO, 2020), Slime Mould Algorithm (SMA, 2020), Earthworm Optimization Algorithm (EOA, 2018), and Manta Ray Foraging Optimization (MRFO, 2019). Experiments are conducted on the CEC2017 benchmark suite using 13 chaotic maps and 11 diversity metrics, totaling over 10,000 experimental configurations. Results demonstrate that the framework consistently improves performance across algorithms, with statistically significant improvements confirmed via Wilcoxon signed-rank tests, Friedman tests, and Nemenyi post-hoc analysis. A comprehensive ablation study validates the contribution of each component, while sensitivity analysis provides practical guidelines for parameter selection. A preliminary version of this work was presented at IWINAC 2026; this paper extends it with four additional algorithms, ablation and sensitivity studies, and extensive experimental validation.
+\end{abstract}
+
+%% Keywords
+\begin{keyword}
+Metaheuristic optimization \sep Bayesian inference \sep Chaotic maps \sep Population diversity \sep Bio-inspired algorithms \sep CEC2017 benchmark
+\end{keyword}
+
+\end{frontmatter}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% 1. INTRODUCTION
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Introduction}
+\label{sec:introduction}
+
+% Context: Bio-inspired metaheuristics and their importance
+% TODO: Expand (2-2.5 pages)
+
+Bio-inspired metaheuristic algorithms have become essential tools for solving complex optimization problems across diverse domains \cite{}. These algorithms draw inspiration from natural phenomena, ranging from swarm intelligence to evolutionary processes, and have demonstrated remarkable versatility in tackling problems where traditional exact methods become computationally intractable.
+
+% Problem: Exploration-exploitation balance and premature convergence
+A fundamental challenge faced by all population-based metaheuristics is maintaining an adequate balance between exploration and exploitation throughout the search process \cite{}. Premature convergence, where the population loses diversity and stagnates at suboptimal solutions, remains a critical issue that degrades algorithm performance \cite{}.
+
+% Existing approaches and limitations
+Several approaches have been proposed to address diversity loss, including adaptive parameter control \cite{}, niching methods \cite{}, and chaotic perturbations \cite{}. However, most existing methods are either algorithm-specific, require significant parameter tuning, or apply perturbations indiscriminately without considering the current state of population diversity.
+
+% Proposed approach
+In this paper, we propose a comprehensive Bayesian adaptive framework for diversity control that addresses these limitations. Our framework introduces three key innovations: (1) a Bayesian probability mechanism that dynamically assesses population diversity, (2) a library of 13 chaotic maps that provide controlled perturbations, and (3) a selective activation mechanism that triggers perturbations only when statistically warranted.
+
+% Relationship with IWINAC
+A preliminary version of this work was presented at IWINAC 2026 \cite{serrano2026iwinac}, where the framework was validated on two algorithms (PSO and BWO). This journal paper significantly extends that work with: (1) four additional algorithms (GA, SMA, EOA, MRFO), (2) comprehensive ablation and sensitivity studies, (3) extended statistical analysis including Friedman and Nemenyi tests, and (4) a screening methodology across 11 diversity metrics and 13 chaotic maps.
+
+% Contributions
+The main contributions of this paper are:
+\begin{enumerate}
+    \item An algorithm-agnostic Bayesian framework for adaptive diversity control that operates without modifying base algorithm operators.
+    \item A systematic evaluation across six bio-inspired algorithms from different paradigms, spanning over 50 years of metaheuristic development (1975--2020).
+    \item A comprehensive screening methodology using 13 chaotic maps and 11 diversity metrics, providing insights into optimal configurations.
+    \item Ablation and sensitivity studies that validate each framework component and provide practical parameter guidelines.
+    \item Extensive experimental validation on the CEC2017 benchmark suite with rigorous statistical analysis.
+\end{enumerate}
+
+% Paper organization
+The remainder of this paper is organized as follows. Section~\ref{sec:background} reviews the background and related work. Section~\ref{sec:framework} describes the proposed framework in detail. Section~\ref{sec:implementation} presents the implementation across six algorithms. Section~\ref{sec:experimental} describes the experimental design. Section~\ref{sec:results} presents and analyzes the results. Section~\ref{sec:discussion} discusses the findings, and Section~\ref{sec:conclusions} concludes the paper.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% 2. BACKGROUND AND RELATED WORK
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Background and Related Work}
+\label{sec:background}
+
+% TODO: Expand (4 pages)
+
+\subsection{Bio-Inspired Metaheuristic Algorithms}
+\label{sec:bio-inspired}
+
+% Overview of bio-inspired algorithms, their classification, and significance
+% Swarm intelligence, evolutionary computation, physics-based, etc.
+
+\subsection{Diversity in Population-Based Metaheuristics}
+\label{sec:diversity}
+
+% Importance of diversity, measurement approaches, existing diversity control mechanisms
+% Genotypic vs phenotypic diversity, distance-based metrics
+
+\subsection{Chaotic Maps in Optimization}
+\label{sec:chaotic-maps}
+
+% Role of chaos in optimization, properties of chaotic sequences
+% Review of chaotic maps used in metaheuristics (logistic, tent, sinusoidal, etc.)
+
+\subsection{Bayesian Inference in Evolutionary Computation}
+\label{sec:bayesian}
+
+% Bayesian approaches in EC: EDA, Bayesian optimization, adaptive control
+% How Bayesian reasoning has been applied to parameter adaptation
+
+\subsection{Research Gap and Motivation}
+\label{sec:gap}
+
+% Identify the specific gap: no unified framework combining Bayesian diversity assessment
+% with chaotic perturbations in an algorithm-agnostic manner
+% Table comparing existing approaches vs proposed framework
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% 3. PROPOSED FRAMEWORK
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Proposed Bayesian Adaptive Diversity Control Framework}
+\label{sec:framework}
+
+% TODO: Expand (5 pages)
+
+\subsection{Framework Overview}
+\label{sec:overview}
+
+% High-level architecture diagram
+% Modular design: diversity monitor + Bayesian evaluator + chaotic perturbation engine
+
+\subsection{Diversity Measurement}
+\label{sec:diversity-measurement}
+
+% 11 diversity metrics used
+% Table with formulas and properties of each metric
+% Rationale for metric selection
+
+\subsection{Bayesian Probability Mechanism}
+\label{sec:bayesian-mechanism}
+
+% Mathematical formulation of the Bayesian update rule
+% Prior, likelihood, posterior computation
+% How diversity state is classified (low/adequate/high)
+% Threshold mechanism (bayes_threshold parameter)
+
+\subsection{Chaotic Maps Library}
+\label{sec:chaotic-library}
+
+% 13 chaotic maps: mathematical definitions and properties
+% Table with equations, Lyapunov exponents, and ranges
+% Visual comparison of chaotic sequences
+
+\subsection{Selective Activation Mechanism}
+\label{sec:selective-activation}
+
+% When and how chaotic perturbations are triggered
+% Cooldown mechanism to prevent excessive perturbations
+% Memory component for tracking activation history
+
+\subsection{Perturbation Application}
+\label{sec:perturbation}
+
+% How chaotic values are applied to modify solutions
+% Boundary handling after perturbation
+
+\subsection{Pseudocode}
+\label{sec:pseudocode}
+
+% Complete pseudocode of the framework
+% Algorithm environment with clear steps
+
+\begin{algorithm}
+\caption{Bayesian Adaptive Diversity Control Framework}
+\label{alg:framework}
+\begin{algorithmic}[1]
+\STATE \textbf{Input:} Base algorithm $\mathcal{A}$, chaotic map $\mathcal{M}$, diversity metric $d$, threshold $\theta$, cooldown $c$
+\STATE \textbf{Output:} Optimized solution $x^*$
+\STATE Initialize population $P$ using $\mathcal{A}$
+\STATE Initialize Bayesian prior $p_0$
+\FOR{each iteration $t = 1$ to $T$}
+    \STATE Compute diversity $D_t = d(P_t)$
+    \STATE Update Bayesian posterior $p_t$ given $D_t$
+    \IF{$p_t > \theta$ \AND cooldown elapsed}
+        \STATE Generate chaotic sequence from $\mathcal{M}$
+        \STATE Apply perturbation to low-diversity solutions
+        \STATE Reset cooldown counter
+    \ENDIF
+    \STATE Execute one iteration of base algorithm $\mathcal{A}$
+    \STATE Update best solution $x^*$
+\ENDFOR
+\RETURN $x^*$
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Computational Complexity Analysis}
+\label{sec:complexity}
+
+% Time complexity of each component
+% Overhead analysis compared to base algorithms
+% Space complexity
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% 4. IMPLEMENTATION ACROSS ALGORITHMS
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Implementation Across Bio-Inspired Algorithms}
+\label{sec:implementation}
+
+% TODO: Expand (5 pages)
+% Brief description of each algorithm + how framework integrates
+
+\subsection{Classic Algorithms}
+\label{sec:classic}
+
+\subsubsection{Particle Swarm Optimization (PSO)}
+\label{sec:pso}
+% Kennedy and Eberhart, 1995
+% Velocity-position update mechanism
+% Integration point: perturbation applied to positions
+
+\subsubsection{Genetic Algorithm (GA)}
+\label{sec:ga}
+% Holland, 1975
+% Selection, crossover, mutation operators
+% Integration point: perturbation applied to chromosomes
+
+\subsection{Modern Bio-Inspired Algorithms}
+\label{sec:modern}
+
+\subsubsection{Black Widow Optimization (BWO)}
+\label{sec:bwo}
+% Hayyolalam and Kazem, 2020
+% Procreation, cannibalism, mutation phases
+% Integration point: perturbation applied after cannibalism
+
+\subsubsection{Slime Mould Algorithm (SMA)}
+\label{sec:sma}
+% Li et al., 2020
+% Feedback mechanism, oscillation behavior
+% Integration point: perturbation on search agents
+
+\subsubsection{Earthworm Optimization Algorithm (EOA)}
+\label{sec:eoa}
+% Wang et al., 2018
+% Reproduction mechanisms (1 and 2), Cauchy mutation
+% Integration point: perturbation after reproduction
+
+\subsubsection{Manta Ray Foraging Optimization (MRFO)}
+\label{sec:mrfo}
+% Zhao et al., 2019
+% Chain, cyclone, and somersault foraging
+% Integration point: perturbation on positions
+
+\subsection{Summary of Integration Points}
+\label{sec:integration-summary}
+
+% Table comparing integration strategy across all 6 algorithms
+% Demonstrate algorithm-agnostic nature
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% 5. EXPERIMENTAL DESIGN
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Experimental Design}
+\label{sec:experimental}
+
+% TODO: Expand (2 pages)
+
+\subsection{Benchmark Functions}
+\label{sec:benchmark}
+
+% CEC2017 benchmark suite
+% 30 functions: unimodal, multimodal, composition
+% Table with function characteristics
+
+\subsection{Parameter Settings}
+\label{sec:parameters}
+
+% Table with parameters for each algorithm (original and modified)
+% Framework parameters: bayes_threshold=0.5, cooldown, etc.
+% Population size, max evaluations, dimensions
+
+\subsection{Experimental Configurations}
+\label{sec:configurations}
+
+% Screening: 6 algorithms x 11 metrics x 13 maps = 858 configurations
+% 30 independent runs per configuration
+% Total: 858 x 30 = 25,740 experiments (dim=10)
+
+\subsection{Performance Metrics and Statistical Tests}
+\label{sec:metrics}
+
+% Median fitness (robust to outliers)
+% Improvement percentage calculation
+% Wilcoxon signed-rank test (pairwise)
+% Friedman test (multi-algorithm)
+% Nemenyi post-hoc test
+% Significance level alpha = 0.05
+
+\subsection{Computational Environment}
+\label{sec:environment}
+
+% Hardware and software specifications
+% Reproducibility notes
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% 6. RESULTS AND ANALYSIS
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Results and Analysis}
+\label{sec:results}
+
+% TODO: Expand (8 pages)
+
+\subsection{Screening Results: Chaotic Maps and Diversity Metrics}
+\label{sec:screening}
+
+% Heatmaps for each algorithm showing improvement % (map x metric)
+% Aggregated heatmaps
+% Identification of best-performing combinations
+% Discussion of metric-map interactions
+
+\subsection{Overall Performance Comparison}
+\label{sec:overall}
+
+% Table: Original vs Modified for each algorithm (best configuration)
+% Across all 30 functions
+% Win/Tie/Loss summary
+
+\subsection{Statistical Analysis}
+\label{sec:statistical}
+
+\subsubsection{Pairwise Wilcoxon Signed-Rank Tests}
+% Per-algorithm original vs modified
+% Table with p-values and significance indicators
+
+\subsubsection{Friedman Test and Nemenyi Post-Hoc Analysis}
+% Multi-algorithm comparison
+% Critical difference diagram
+% Ranking of all 12 variants (6 original + 6 modified)
+
+\subsubsection{Effect Size Analysis}
+% Magnitude of improvements
+% Practical significance beyond statistical significance
+
+\subsection{Ablation Study}
+\label{sec:ablation}
+
+% Full framework vs variants:
+% (a) Without chaotic maps (random perturbation)
+% (b) Without selective activation (always perturb)
+% (c) Without memory/cooldown
+% (d) Without Bayesian mechanism (fixed threshold)
+% Table comparing all variants
+
+\subsection{Sensitivity Analysis}
+\label{sec:sensitivity}
+
+% Effect of bayes_threshold: 0.3, 0.5, 0.7
+% Effect of chaotic_cooldown: 3, 5, 10
+% Effect of chaotic map selection
+% Interaction effects
+% Guidelines for parameter selection
+
+\subsection{Convergence Analysis}
+\label{sec:convergence}
+
+% Convergence curves for selected functions
+% Original vs Modified comparison
+% Speed of convergence analysis
+
+\subsection{Diversity Evolution Analysis}
+\label{sec:diversity-evolution}
+
+% Diversity over iterations plots
+% Activation timing analysis
+% Relationship between diversity and fitness improvement
+
+\subsection{Computational Overhead}
+\label{sec:overhead}
+
+% Runtime comparison: original vs modified
+% Percentage overhead
+% Scalability discussion
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% 7. DISCUSSION
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Discussion}
+\label{sec:discussion}
+
+% TODO: Expand (2 pages)
+
+\subsection{Key Findings}
+\label{sec:findings}
+
+% Summary of most important results
+% Which algorithms benefit most from the framework
+% Which chaotic maps and metrics are most effective
+
+\subsection{Algorithm-Agnostic Nature}
+\label{sec:agnostic}
+
+% Evidence that framework works across different paradigms
+% Classic (PSO, GA) vs modern (BWO, SMA, EOA, MRFO)
+% Generalizability implications
+
+\subsection{Practical Guidelines}
+\label{sec:guidelines}
+
+% Recommended configurations based on results
+% When to use which chaotic map/metric
+% Parameter selection rules of thumb
+
+\subsection{Limitations}
+\label{sec:limitations}
+
+% Current limitations: dimension 10 only, CEC2017 only
+% Computational cost considerations
+% Metric selection sensitivity
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% 8. CONCLUSIONS AND FUTURE WORK
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Conclusions and Future Work}
+\label{sec:conclusions}
+
+% TODO: Expand (1 page)
+
+% Summary of contributions
+This paper presented a comprehensive Bayesian adaptive framework for diversity control in bio-inspired metaheuristic algorithms. The framework integrates Bayesian probability mechanisms with a library of 13 chaotic maps and 11 diversity metrics, providing algorithm-agnostic diversity management through selective activation.
+
+% Key results summary
+% Future work: higher dimensions, real-world problems (CVRP), multi-objective
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% ACKNOWLEDGMENTS
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Acknowledgments}
+% TODO: Add funding information and acknowledgments
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% REFERENCES
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\bibliographystyle{elsarticle-num}
+\bibliography{references}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% APPENDIX
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\appendix
+
+\section{Chaotic Maps Equations}
+\label{app:chaotic-maps}
+
+% Complete mathematical definitions of all 13 chaotic maps
+
+\section{Detailed Results Tables}
+\label{app:tables}
+
+% Full results tables for all functions and algorithms
+
+
+\end{document}

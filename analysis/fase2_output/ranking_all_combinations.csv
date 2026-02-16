@@ -1,0 +1,21 @@
+Algorithm,Metric,Chaotic Map,Win,Tie,Loss,Win Rate
+PSO,sokalsneath,chebyshev,5,25,0,16.7%
+PSO,dimensionwise,iterative,4,26,0,13.3%
+PSO,dimensionwise_enhanced,iterative,4,26,0,13.3%
+PSO,hamming,iterative,4,26,0,13.3%
+PSO,kulsinski,sine,4,26,0,13.3%
+BWO,kulsinski,chebyshev,4,26,0,13.3%
+BWO,rogerstanimoto,tent,4,26,0,13.3%
+BWO,sokalmichener,tent,4,26,0,13.3%
+BWO,yule,chebyshev,4,25,1,13.3%
+BWO,russellrao,circle,3,26,1,10.0%
+GA,dimensionwise,chebyshev,3,27,0,10.0%
+GA,dice,chebyshev,2,28,0,6.7%
+GA,dimensionwise,iterative,2,28,0,6.7%
+GA,dimensionwise_enhanced,chebyshev,2,28,0,6.7%
+GA,dimensionwise_enhanced,iterative,2,28,0,6.7%
+SMA,jaccard,sinusoidal,22,8,0,73.3%
+SMA,kulsinski,sinusoidal,18,12,0,60.0%
+SMA,jaccard,logistic,8,22,0,26.7%
+SMA,jaccard,intermittency,7,23,0,23.3%
+SMA,jaccard,singer,7,23,0,23.3%

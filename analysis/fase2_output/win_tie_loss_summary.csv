@@ -1,0 +1,6 @@
+Algorithm,Best Combination,Win (+),Tie (=),Loss (-),Win Rate
+PSO,"(sokalsneath, chebyshev)",5,25,0,16.7%
+BWO,"(kulsinski, chebyshev)",4,26,0,13.3%
+GA,"(dimensionwise, chebyshev)",3,27,0,10.0%
+SMA,"(jaccard, sinusoidal)",22,8,0,73.3%
+TOTAL,-,34,86,0,28.3%

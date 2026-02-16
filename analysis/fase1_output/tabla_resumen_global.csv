@@ -1,0 +1,8 @@
+Algorithm,Config,Win,Tie,Loss,Win_Rate
+GA,dimensionwise + chebyshev,3,27,0,10.0%
+PSO,sokalsneath + chebyshev,5,25,0,16.7%
+BWO,kulsinski + chebyshev,4,26,0,13.3%
+SMA,jaccard + sinusoidal,22,8,0,73.3%
+EOA,kulsinski + iterative,23,5,2,76.7%
+MRFO,jaccard + singer,2,28,0,6.7%
+TOTAL,-,59,119,2,32.8%
